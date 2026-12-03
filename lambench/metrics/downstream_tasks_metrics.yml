@@ -7,6 +7,15 @@ torsionnet:
   domain: Molecules
   metrics: [MAE, MAEB, NABH_h]
   dummy: {"MAE": 2.4939, "MAEB": 5.8176, "NABH_h": 493}
+gscdb_v30:
+  domain: Molecules
+  metrics: [mae_cm1]
+  dummy: {"mae_cm1": 1150.404630961061} # Constant median of V30 reference frequencies
+vibfreq:
+  domain: Molecules
+  metrics: [harmonic_mae_cm1]
+  penalty: success_rate
+  dummy: {"harmonic_mae_cm1": 743.8064067796611} # Constant median of harmonic references
 neb:
   domain: Catalysis
   metrics: [MAE_Ea, MAE_dE, ø_Desorption, ø_Dissociation, ø_Transfer]

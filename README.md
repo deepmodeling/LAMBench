@@ -54,6 +54,22 @@ To reproduce the results locally or test a custom model, please refer to the `AS
     ```
 - For finetune tasks, only models based on `DeePMD-kit` framework are supported, please raise an issue if you would like to test other models.
 
+### Molecular vibrations
+
+Run the GSCDB V30 and VIBFREQ Molecules tasks on a machine that can read the
+external `test_data` directories in `calculator_tasks.yml`. For a Bohrium run,
+set those paths to the corresponding mounted `/bohr/...` directories.
+
+```bash
+lambench --local --tasks gscdb_v30 vibfreq --models MODEL_NAME
+```
+
+V30 reports the frequency MAE from fixed-geometry energies. VIBFREQ reports
+harmonic and experimental MAE after relaxation, along with mode coverage and
+per-mode errors in cm⁻¹. Its Property Calculation score uses the harmonic MAE
+and the mode success rate. `experimental_scale` defaults to `raw` and also
+accepts `paper_uniform` or `paper_regions`.
+
 ## Contributing
 
 We welcome contributions from the community. To contribute, please fork the repository, create a new branch, and submit a pull request with your changes.
