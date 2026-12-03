@@ -32,7 +32,6 @@ def _run_task(name, data, model_data, mock_record_count):
     mock_record_count.return_value = 0
     model_data["model_metadata"]["use_separate_spin_charge"] = True
     [(task, model)] = gather_task_type([model_data], CalculatorTask, [name])
-    assert model.model_domain == "molecules"
     task.test_data = data
     model.calc = BondSpring()
     return model.evaluate(task)["metrics"]

@@ -115,8 +115,6 @@ def process_domain_specific_for_one_model(model: BaseLargeAtomModel):
         if record.task_name in [
             "phonon_mdr",
             "torsionnet",
-            "gscdb_v30",
-            "vibfreq",
             "neb",
             "wiggle150",
             "elastic",

@@ -56,7 +56,7 @@ To reproduce the results locally or test a custom model, please refer to the `AS
 
 ### Molecular vibrations
 
-Run the GSCDB V30 and VIBFREQ Molecules tasks on a machine that can read the
+Run the GSCDB V30 and VIBFREQ calculator tasks on a machine that can read the
 external `test_data` directories in `calculator_tasks.yml`. For a Bohrium run,
 set those paths to the corresponding mounted `/bohr/...` directories.
 
@@ -66,9 +66,8 @@ lambench --local --tasks gscdb_v30 vibfreq --models MODEL_NAME
 
 V30 reports the frequency MAE from fixed-geometry energies. VIBFREQ reports
 harmonic and experimental MAE after relaxation, along with mode coverage and
-per-mode errors in cm⁻¹. Its Property Calculation score uses the harmonic MAE
-and the mode success rate. `experimental_scale` defaults to `raw` and also
-accepts `paper_uniform` or `paper_regions`.
+per-mode errors in cm⁻¹. `experimental_scale` defaults to `raw` and also accepts
+`paper_uniform` or `paper_regions`.
 
 ## Contributing
 

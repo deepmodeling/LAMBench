@@ -182,16 +182,3 @@ def test_calculate_generalizability_downstream_score(
         _, result = metrics_calculator.calculate_generalizability_downstream_score()
     np.testing.assert_almost_equal(result["model1"], 0.069314, decimal=5)
     np.testing.assert_almost_equal(result["model2"], 0.056273, decimal=5)
-
-
-def test_downstream_score_before_vibration_results(
-    metrics_calculator, mock_raw_results
-):
-    mock_raw_results.fetch_downstream_results.return_value = pd.DataFrame(
-        {"torsionnet::MAE": [2.4939]}, index=["model1"]
-    )
-
-    domains, scores = metrics_calculator.calculate_generalizability_downstream_score()
-
-    assert domains == {"model1": {"Molecules": 1.0}}
-    assert scores == {"model1": 1.0}

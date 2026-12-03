@@ -96,8 +96,6 @@ In the Inorganic Materials domain, the MDR phonon benchmark predicts maximum pho
 
 In the Molecules domain, the TorsionNet500 benchmark evaluates torsion profile energy, torsional barrier height, and the number of molecules with barrier height errors exceeding 1 kcal/mol. The Wiggle150 benchmark assesses relative conformer energy profiles. The protein–ligand binding benchmark evaluates binding energies across multiple sites for a given protein. The reaction barrier benchmark assesses forward and reverse barriers for nine reaction types common in organic chemistry and biochemistry. Each prediction type is equally weighted.
 
-GSCDB V30 evaluates dimer vibrational frequencies from energy differences at fixed geometries. VIBFREQ evaluates molecular spectra after model-specific geometry optimization. Its Property Calculation score uses the harmonic frequency MAE with a penalty for incomplete mode coverage, and the paired experimental fundamental MAE is reported alongside it.
-
 In the Catalysis domain, the OC20NEB-OOD benchmark evaluates the energy barrier, reaction energy change (delta energy), and the percentage of reactions with predicted energy barrier errors exceeding 0.1 eV for three reaction types: transfer, dissociation, and desorption. Each prediction type is equally weighted.
 
 The resulting error metric after averaging over all domains is denoted as $\bar M^{m}_{PC}$.

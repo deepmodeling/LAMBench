@@ -20,12 +20,10 @@ torsionnet:
 gscdb_v30:
   test_data: /aisi/jiangwanrun/dpgen2_dashboard/gold_benchmark_v1/releases/gscdb_8elem_allqm_zero_field_v1
   calculator_params: null
-  domain: molecules
 vibfreq:
   test_data: /aisi/jiangwanrun/dpgen2_dashboard/gold_benchmark_v1/extended_suites_v1/releases_by_hash/329847f4c51b65df54e56bd943fa92376dd4a229080a6b9a505484c7593f8bc9
   calculator_params:
     experimental_scale: raw
-  domain: molecules
 neb:
   test_data: /bohr/lambench-neb-b1ln/v1/OC20NEB-OOD
   calculator_params: null

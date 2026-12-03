@@ -167,9 +167,8 @@ class ResultsFetcher:
 
                 # Add each metric as a column with task name prefix
                 for metric_name, metric_value in task_results.items():
-                    if metric_value is None or isinstance(metric_value, (int, float)):
-                        column_name = f"{task}::{metric_name}"
-                        results_df.at[model_name, column_name] = metric_value
+                    column_name = f"{task}::{metric_name}"
+                    results_df.at[model_name, column_name] = metric_value
         return results_df
 
     def fetch_one_downstream_results(

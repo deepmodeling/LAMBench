@@ -272,14 +272,14 @@ class ASEModel(BaseLargeAtomModel):
                 assert task.test_data is not None
                 return {"metrics": run_torsionnet(self, task.test_data)}
             elif task.task_name == "gscdb_v30":
-                from lambench.tasks.calculator.molecule_vibration.gscdb_v30 import (
+                from lambench.tasks.calculator.gscdb_v30.gscdb_v30 import (
                     run_gscdb_v30,
                 )
 
                 assert task.test_data is not None
                 return {"metrics": run_gscdb_v30(self, task.test_data)}
             elif task.task_name == "vibfreq":
-                from lambench.tasks.calculator.molecule_vibration.vibfreq import (
+                from lambench.tasks.calculator.vibfreq.vibfreq import (
                     run_vibfreq,
                 )
 

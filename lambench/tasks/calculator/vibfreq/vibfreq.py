@@ -14,10 +14,7 @@ import numpy as np
 from ase import Atoms
 from ase.optimize import BFGS
 
-from lambench.tasks.calculator.molecule_vibration.common import (
-    molecule_atoms,
-    read_jsonl,
-)
+from lambench.tasks.calculator.molecule_utils import molecule_atoms, read_jsonl
 
 if TYPE_CHECKING:
     from ase.calculators.calculator import Calculator

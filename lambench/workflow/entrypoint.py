@@ -71,14 +71,14 @@ def gather_task_type(
                 continue
             task = task_class(task_name=task_name, **task_params)
             if not task.exist(model_param["model_name"]):
-                default_domain = (
-                    "molecules"
-                    if task_name in {"AQM", "H_nature_2022", "AIMD_Chig"}
-                    else "materials"
-                )
-                model = gather_model(
-                    model_param, task_params.get("domain", default_domain)
-                )
+                # model_domain = task.domain if task.domain else "" # in the future we may have tasks with specific domain.
+
+                # currently only need to distinguish direct tasks for molecules and materials due to OMol25 training set.
+                if task_name in ["AQM", "H_nature_2022", "AIMD_Chig"]:
+                    model_domain = "molecules"
+                else:
+                    model_domain = "materials"
+                model = gather_model(model_param, model_domain)
                 tasks.append((task, model))
     return tasks
 

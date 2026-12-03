@@ -835,32 +835,6 @@
         "DESCRIPTION": "The number of molecules (total = 500) for which the model prediction of potential barrier height has an error of more than 1 kcal/mol."
       }
     },
-    "gscdb_v30": {
-      "DISPLAY_NAME": "GSCDB V30",
-      "DESCRIPTION": "Harmonic frequencies of molecular dimers from energy differences along the published modes, evaluated against CCSD(T)/haQZ.",
-      "domain": "Molecules",
-      "mae_cm1": {
-        "DISPLAY_NAME": "Frequency MAE (cm⁻¹)",
-        "DESCRIPTION": "Mean absolute error across the modes in the V30 release."
-      }
-    },
-    "vibfreq": {
-      "DISPLAY_NAME": "VIBFREQ",
-      "DESCRIPTION": "Harmonic vibrational spectra calculated from forces after model-specific relaxation of the released molecular geometries.",
-      "domain": "Molecules",
-      "harmonic_mae_cm1": {
-        "DISPLAY_NAME": "Harmonic Frequency MAE (cm⁻¹)",
-        "DESCRIPTION": "Mean absolute error against CCSD(T)(F12*)/cc-pVDZ-F12 harmonic frequencies for successful modes."
-      },
-      "experimental_mae_cm1": {
-        "DISPLAY_NAME": "Experimental Fundamental MAE (cm⁻¹)",
-        "DESCRIPTION": "Mean absolute error against paired experimental fundamentals for successful modes."
-      },
-      "success_rate": {
-        "DISPLAY_NAME": "Mode Success Rate",
-        "DESCRIPTION": "Fraction of reference modes with a successfully computed vibrational frequency."
-      }
-    },
     "neb": {
       "DISPLAY_NAME": "OC20NEB-OOD",
       "DESCRIPTION": "Evaluation of energy barrier related metrics on the OC20NEB-OOD dataset. The dataset contains 460 NEB trajectories over 3 types of reactions: desorption, dissociation, and transfer. For details, please refer to https://arxiv.org/abs/2405.02078. The energy barrier height is calculated with single point energy prediction on DFT relaxed structures using the LAM model without performing NEB optimization.",

@@ -10,10 +10,7 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 
-from lambench.tasks.calculator.molecule_vibration.common import (
-    molecule_atoms,
-    read_jsonl,
-)
+from lambench.tasks.calculator.molecule_utils import molecule_atoms, read_jsonl
 
 if TYPE_CHECKING:
     from lambench.models.ase_models import ASEModel
