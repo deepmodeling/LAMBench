@@ -54,6 +54,35 @@ To reproduce the results locally or test a custom model, please refer to the `AS
     ```
 - For finetune tasks, only models based on `DeePMD-kit` framework are supported, please raise an issue if you would like to test other models.
 
+### Molecular vibrations
+
+The GSCDB V30 and VIBFREQ tasks use `gscdb_v30/` and `vibfreq_1295/` under
+`/aisi-nas/public/LAMBench-PC-TestData`. Both tasks read `structures.traj` and
+`reference.json`. V30 stores its finite-difference labels in `reference.json`.
+VIBFREQ stores each molecule's mode labels in harmonic frequency order in the
+trajectory and the evaluation protocol in `reference.json`. For a Bohrium run,
+set `test_data` in `calculator_tasks.yml` to the corresponding mounted
+`/bohr/...` directories.
+
+```bash
+lambench --local --tasks gscdb_v30 vibfreq --models MODEL_NAME
+```
+
+V30 reports frequency errors from fixed-geometry energies. VIBFREQ evaluates
+all 1,295 modes from 141 molecules in the original dataset. Every mode counts
+toward the success rate, including modes from molecules with elements the model
+cannot evaluate. For successfully evaluated modes, it reports both MAEs by
+comparing the unscaled harmonic predictions with harmonic references and
+experimental fundamentals. Frequency errors are in cm⁻¹.
+
+For repeatable V30 runs, configure determinism before loading the model in a
+process dedicated to V30. For PyTorch on CUDA, set
+`CUBLAS_WORKSPACE_CONFIG=:4096:8` and call
+`torch.use_deterministic_algorithms(True)`. For TensorFlow, call
+`tf.config.experimental.enable_op_determinism()`. Results from legacy TensorFlow
+sessions and custom operators still need to be checked for repeatability. Keep
+the checkpoint, batch size, software, and hardware fixed when comparing runs.
+
 ## Contributing
 
 We welcome contributions from the community. To contribute, please fork the repository, create a new branch, and submit a pull request with your changes.

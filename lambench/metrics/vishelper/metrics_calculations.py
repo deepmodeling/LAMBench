@@ -107,8 +107,8 @@ class MetricsCalculator:
                 necessary_columns.append(penalty_column)
                 penalty_dict[penalty_column] = metrics_columns
 
-        # Filter dataframe to include only the necessary columns
-        raw_results = raw_results[necessary_columns]
+        # A newly configured task may not have any results yet.
+        raw_results = raw_results.reindex(columns=necessary_columns)
 
         # Normalize all metrics by dummy baseline dimensionless metrics
         # This gives values equivalent to $\bar{M}_i$, where $i$ is the task name, no log average needed

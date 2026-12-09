@@ -5,6 +5,7 @@ import pandas as pd
 import pytest
 
 from lambench.metrics.vishelper.metrics_calculations import MetricsCalculator
+from lambench.metrics.vishelper.results_fetcher import DOWNSTREAM_TASK_METRICS
 
 
 @pytest.fixture
@@ -182,3 +183,31 @@ def test_calculate_generalizability_downstream_score(
         _, result = metrics_calculator.calculate_generalizability_downstream_score()
     np.testing.assert_almost_equal(result["model1"], 0.069314, decimal=5)
     np.testing.assert_almost_equal(result["model2"], 0.056273, decimal=5)
+
+
+@pytest.mark.parametrize(("with_vibrations", "expected"), [(False, 1.0), (True, 0.5)])
+def test_molecular_downstream_scoring_with_optional_vibration_results(
+    metrics_calculator, mock_raw_results, with_vibrations, expected
+):
+    scores = {
+        "torsionnet::MAE": [DOWNSTREAM_TASK_METRICS["torsionnet"]["dummy"]["MAE"]]
+    }
+    if with_vibrations:
+        v30_dummy = DOWNSTREAM_TASK_METRICS["gscdb_v30"]["dummy"]
+        vibfreq_dummy = DOWNSTREAM_TASK_METRICS["vibfreq"]["dummy"]
+        scores.update(
+            {
+                "gscdb_v30::mae_cm1": [v30_dummy["mae_cm1"] / 2],
+                "vibfreq::harmonic_mae_cm1": [vibfreq_dummy["harmonic_mae_cm1"] / 4],
+                "vibfreq::experimental_mae_cm1": [
+                    vibfreq_dummy["experimental_mae_cm1"] / 4
+                ],
+            }
+        )
+    mock_raw_results.fetch_downstream_results.return_value = pd.DataFrame(
+        scores, index=["model1"]
+    )
+
+    domains, _ = metrics_calculator.calculate_generalizability_downstream_score()
+
+    assert domains["model1"] == {"Molecules": pytest.approx(expected)}

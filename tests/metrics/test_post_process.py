@@ -8,6 +8,7 @@ from lambench.metrics.post_process import (
     process_results_for_one_model,
 )
 from lambench.metrics.utils import CALCULATOR_TASKS
+from lambench.metrics.vishelper.results_fetcher import DOWNSTREAM_TASK_METRICS
 from lambench.models.dp_models import DPModel
 
 
@@ -34,13 +35,9 @@ def test_process_results_for_one_model(
         result["generalizability_force_field_results"]["MoS2"]["energy_rmse"] == 500.8
     )
 
-    # Find differences between the calculator tasks and results
-    calculator_task_differences = (
-        CALCULATOR_TASKS.keys()
-        - {"inference_efficiency", "nve_md", "homonuclear_diatomics"}
-    ).symmetric_difference(result["generalizability_domain_specific_results"].keys())
-    assert not calculator_task_differences, (
-        f"Mismatch in calculator tasks: {calculator_task_differences}"
+    assert DOWNSTREAM_TASK_METRICS.keys() <= CALCULATOR_TASKS.keys()
+    assert result["generalizability_domain_specific_results"].keys() == (
+        DOWNSTREAM_TASK_METRICS.keys()
     )
 
 

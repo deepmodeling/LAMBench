@@ -835,6 +835,40 @@
         "DESCRIPTION": "The number of molecules (total = 500) for which the model prediction of potential barrier height has an error of more than 1 kcal/mol."
       }
     },
+    "gscdb_v30": {
+      "DISPLAY_NAME": "GSCDB V30",
+      "DESCRIPTION": "Harmonic vibrational frequencies from energy differences on fixed molecular dimer geometries.",
+      "domain": "Molecules",
+      "mae_cm1": {
+        "DISPLAY_NAME": "Frequency MAE (cm⁻¹)",
+        "DESCRIPTION": "Mean absolute frequency error across 220 modes."
+      },
+      "rmse_cm1": {
+        "DISPLAY_NAME": "Frequency RMSE (cm⁻¹)",
+        "DESCRIPTION": "Root mean square frequency error across 220 modes."
+      },
+      "median_absolute_error_cm1": {
+        "DISPLAY_NAME": "Median Absolute Frequency Error (cm⁻¹)",
+        "DESCRIPTION": "Median absolute frequency error across 220 modes."
+      }
+    },
+    "vibfreq": {
+      "DISPLAY_NAME": "VIBFREQ",
+      "DESCRIPTION": "Harmonic vibrational frequencies after geometry optimization for 1,295 modes across 141 molecules.",
+      "domain": "Molecules",
+      "harmonic_mae_cm1": {
+        "DISPLAY_NAME": "Harmonic MAE (cm⁻¹)",
+        "DESCRIPTION": "Mean absolute error against harmonic references over successfully evaluated modes."
+      },
+      "experimental_mae_cm1": {
+        "DISPLAY_NAME": "Experimental Fundamental MAE (cm⁻¹)",
+        "DESCRIPTION": "Mean absolute error of unscaled harmonic frequencies against paired experimental fundamentals over successfully evaluated modes."
+      },
+      "success_rate": {
+        "DISPLAY_NAME": "Mode Success Rate",
+        "DESCRIPTION": "Fraction of the 1,295 reference modes successfully evaluated."
+      }
+    },
     "neb": {
       "DISPLAY_NAME": "OC20NEB-OOD",
       "DESCRIPTION": "Evaluation of energy barrier related metrics on the OC20NEB-OOD dataset. The dataset contains 460 NEB trajectories over 3 types of reactions: desorption, dissociation, and transfer. For details, please refer to https://arxiv.org/abs/2405.02078. The energy barrier height is calculated with single point energy prediction on DFT relaxed structures using the LAM model without performing NEB optimization.",

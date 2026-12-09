@@ -17,6 +17,12 @@ inference_efficiency:
 torsionnet:
   test_data: /bohr/lambench-torsionnet-e4sc/v3/torsionnet500_ccsdt
   calculator_params: null
+gscdb_v30:
+  test_data: /aisi-nas/public/LAMBench-PC-TestData/gscdb_v30
+  calculator_params: null
+vibfreq:
+  test_data: /aisi-nas/public/LAMBench-PC-TestData/vibfreq_1295
+  calculator_params: null
 neb:
   test_data: /bohr/lambench-neb-b1ln/v1/OC20NEB-OOD
   calculator_params: null

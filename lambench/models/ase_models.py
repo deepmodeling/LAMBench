@@ -271,6 +271,16 @@ class ASEModel(BaseLargeAtomModel):
 
                 assert task.test_data is not None
                 return {"metrics": run_torsionnet(self, task.test_data)}
+            elif task.task_name == "gscdb_v30":
+                from lambench.tasks.calculator.gscdb_v30.gscdb_v30 import run_inference
+
+                assert task.test_data is not None
+                return {"metrics": run_inference(self, task.test_data)}
+            elif task.task_name == "vibfreq":
+                from lambench.tasks.calculator.vibfreq.vibfreq import run_inference
+
+                assert task.test_data is not None
+                return {"metrics": run_inference(self, task.test_data)}
             elif task.task_name == "neb":
                 from lambench.tasks.calculator.neb.neb import run_inference
 
